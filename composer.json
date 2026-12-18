@@ -60,8 +60,5 @@
         "allow-plugins": {
             "php-http/discovery": false
         }
-    },
-    "extra": {
-        "version": "0.1.0"
     }
 }
