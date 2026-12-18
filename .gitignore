@@ -1,0 +1,4 @@
+/vendor/
+# A library does not pin its dependencies: the application that installs it does.
+/composer.lock
+/.phpunit.cache/
