@@ -68,7 +68,7 @@ $listing = $kreezalid->partners->listings->get(4242);
 
 Responses are the JSON the API sends, decoded into arrays, and typed with PHPStan array shapes: `$order['status']` is checked by PHPStan or Psalm and completed by PhpStorm, and nothing is converted on the way. A field the API leaves out is simply absent: read optional fields with `??`.
 
-Each API describes its resources in its own way, so a model belongs to its API: the `Listing` of the Front, Admin and Partners APIs are three types, as are `Order`, `User` and `Variant`. Models the APIs write identically, such as `Pagination`, are shared. To type your own code, import a model from the `Models` class of its API:
+Each API describes its resources in its own way, so a model belongs to its API: the `Listing` of the Front, Admin and Partners APIs are three types, as are `Order`, `User` and the variants: `ListingVariant` in the Front API, `Variant` in the Admin and Partners APIs. Models the APIs write identically, such as `Pagination`, are shared. To type your own code, import a model from the `Models` class of its API:
 
 ```php
 /**
