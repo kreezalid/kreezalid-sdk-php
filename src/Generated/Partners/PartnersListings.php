@@ -16,6 +16,7 @@ use Kreezalid\Page;
  *
  * @phpstan-import-type Listing from Models
  * @phpstan-import-type ListingCreateResult from Models
+ * @phpstan-import-type ListingInput from Models
  * @phpstan-import-type Pagination from Models
  * @phpstan-import-type RequestOptions from Operation
  */
@@ -33,7 +34,7 @@ class PartnersListings
      *
      * Creates several listings in one call. Send a JSON array of listings: each one follows exactly the rules of `POST /listings` and is created, or refused, on its own. The response lists one outcome per listing, in the order they were sent, always with HTTP status 200; a listing refused for its attribute values carries them in `errors`.
      *
-     * @param list<Listing> $body
+     * @param list<ListingInput> $body
      * @param RequestOptions $options
      * @return list<ListingCreateResult>
      */
@@ -57,7 +58,7 @@ class PartnersListings
      *
      * The response comes with HTTP status 200: check `success`, and read `message` for the reason of a refusal (a missing field, an unknown category, an invalid store reference, a validation error). The exception is an attribute value refused by its attribute: HTTP 422, nothing saved, the refused values in `errors`. An order type that the listing's category or its seller's group does not allow is refused the same way, with the allowed ones in `order_types`. When the marketplace has reached the number of listings it may hold, the listing is refused with HTTP 403 and `error` `listings_cap_reached`. When it has reached the number of sellers it may hold and your vendor account has no listing yet, it is refused the same way with `sellers_cap_reached`.
      *
-     * @param Listing $body
+     * @param ListingInput $body
      * @param RequestOptions $options
      * @return ListingCreateResult
      */
@@ -290,7 +291,7 @@ class PartnersListings
      *
      * When the listing cannot be saved, the response still has HTTP status 200, with `success: false`. Two exceptions answer HTTP 422, with nothing saved: an attribute value refused by its attribute, the refused values in `errors`; a field the listing cannot be saved with (a required attribute left empty, for instance), each one in `errors` with its `field`, `code` and `message`. An order type that the listing's category or its seller's group does not allow is refused the same way, with the allowed ones in `order_types`.
      *
-     * @param Listing $body
+     * @param ListingInput $body
      * @param RequestOptions $options
      * @return array{
      *     success?: bool,
