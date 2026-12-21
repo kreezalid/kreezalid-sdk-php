@@ -16,6 +16,7 @@ use Kreezalid\Page;
  *
  * @phpstan-import-type AttributeValueError from Models
  * @phpstan-import-type Listing from Models
+ * @phpstan-import-type ListingInput from Models
  * @phpstan-import-type Metafield from Models
  * @phpstan-import-type Pagination from Models
  * @phpstan-import-type RequestOptions from Operation
@@ -60,7 +61,7 @@ class AdminListings
      *
      * Creates several listings in one call. Send a JSON array of listings; each one follows the rules of Create listing. Required fields: `user_id` (the vendor), `title`, `description`, `price` (not zero) and the category (`category_id`, or `category` with an `id` or the `title` of an existing category). Unless you send them, `status` is published and `admin_status` approved, or draft and blocked when `is_online` is 0; `visibility` defaults to both. When you send `status`, the listing is still created as published. Nested fields can be sent with dotted keys, for example `attributes.color`. Each listing is created on its own: one failure does not stop the others. `responses` holds one result per listing, in the order you sent them. The HTTP status is 200 even when some listings failed; a listing refused for its attribute values carries them in `errors`, as Create listing answers them.
      *
-     * @param list<Listing> $body
+     * @param list<ListingInput> $body
      * @param RequestOptions $options
      * @return list<array{
      *     id?: int|null,
@@ -90,7 +91,7 @@ class AdminListings
      *
      * Creates a listing. Required fields: `user_id` (the vendor), `title`, `description`, `price` (not zero) and the category (`category_id`, or `category` with an `id` or the `title` of an existing category). Unless you send them, `status` is published and `admin_status` approved, or draft and blocked when `is_online` is 0; `visibility` defaults to both. When you send `status`, the listing is still created as published. Nested fields can be sent with dotted keys, for example `attributes.color`. `POST /listings/add` is accepted too. The response has the HTTP status 200 whether or not the listing was created: read `success`. The exception is an attribute value refused by its attribute: HTTP 422, nothing saved, the refused values in `errors`. An order type that the listing's category or its seller's group does not allow is refused the same way, with the allowed ones in `order_types`. When the marketplace has reached the number of listings its offer includes, the listing is refused with HTTP 403 and `error` `listings_cap_reached`, with the plan (`plan`), the cap (`limit`), the listings counted (`used`) and the help article (`help_url`). When it has reached the number of sellers its offer includes, a listing for a vendor who has none yet is refused the same way, with `error` `sellers_cap_reached` and the sellers counted.
      *
-     * @param Listing $body
+     * @param ListingInput $body
      * @param RequestOptions $options
      * @return array{
      *     id?: int|null,
@@ -441,7 +442,7 @@ class AdminListings
      *
      * Changes the fields you send and leaves the others untouched. HTML in `description` is converted to plain text. Sending `images` (or `medias`) replaces all the images of the listing, in the order sent. An image sent back as it was read, as an object with its `id`, is kept as it is instead of being downloaded again, and its `alt` text is updated when the object carries one. Sending `variants` replaces the variants of the listing (see the `variants` field). You can change the order type with `order_type_url_token`. Sending `attributes` changes the attributes sent and keeps the others: a required attribute already filled in need not be sent again. The response has the HTTP status 200 whether or not the update succeeded: read `success`. Two exceptions answer HTTP 422, with nothing saved: an attribute value refused by its attribute, the refused values in `errors`; a field the listing cannot be saved with (a required attribute left empty, for instance), each one in `errors` with its `field`, `code` and `message`. An order type that the listing's category or its seller's group does not allow is refused the same way, with the allowed ones in `order_types`.
      *
-     * @param Listing $body
+     * @param ListingInput $body
      * @param RequestOptions $options
      * @return array{
      *     success?: bool,

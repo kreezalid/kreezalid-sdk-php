@@ -15,6 +15,7 @@ use Kreezalid\Page;
  * The collectionModels operations of the Admin API.
  *
  * @phpstan-import-type CollectionModel from Models
+ * @phpstan-import-type CollectionModelInput from Models
  * @phpstan-import-type CollectionModelResult from Models
  * @phpstan-import-type Pagination from Models
  * @phpstan-import-type RequestOptions from Operation
@@ -33,7 +34,7 @@ class AdminCollectionModels
      *
      * Creates the model and one collection per value, at the address its handle_pattern gives. An address a page, a route or another collection holds is never taken: the collection gets the first free `-2`, `-3`…, and its change says what held it (`reason`, `wanted`). With dry_run=1, nothing is written: the answer is what would be done.
      *
-     * @param CollectionModel $body
+     * @param CollectionModelInput $body
      * @param array{
      *     dry_run?: bool,
      * } $query
@@ -142,7 +143,7 @@ class AdminCollectionModels
      *
      * Changes the fields sent, then brings its collections in step: conditions rewritten, new values' collections created, those of values taken out put offline, those of values put back online. `pivot` is the whole criterion: sent, it replaces the previous one, values in their new order. A model keeps its handle, and once it has collections, its type. With dry_run=1, nothing is written.
      *
-     * @param CollectionModel $body
+     * @param CollectionModelInput $body
      * @param array{
      *     by?: 'handle'|'id',
      *     dry_run?: bool,

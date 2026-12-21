@@ -16,6 +16,7 @@ use Kreezalid\Page;
  *
  * @phpstan-import-type Pagination from Models
  * @phpstan-import-type Store from Models
+ * @phpstan-import-type StoreInput from Models
  * @phpstan-import-type StoreWriteResult from Models
  * @phpstan-import-type RequestOptions from Operation
  */
@@ -33,7 +34,7 @@ class PartnersStores
      *
      * Posting a store whose `external_id` already exists UPDATES it. This is what lets you replay your whole store list on a schedule without creating duplicates. `POST /stores/add` is an alias of this endpoint. Only the documented store fields are saved; `opening_hours` and `pickup_hours` each replace that schedule when sent (an empty list clears it) and are left alone when omitted. The store and its hours are saved together or not at all. The response has HTTP status 200 whether the store was saved or refused: check `success`.
      *
-     * @param Store $body
+     * @param StoreInput $body
      * @param RequestOptions $options
      * @return StoreWriteResult
      */
@@ -133,7 +134,7 @@ class PartnersStores
      *
      * Update a store by its `id`, as returned by GET /stores — this is how a store with no `external_id` is completed, including by giving it one. A store that has an `external_id` can also be updated by POSTing it to /stores. `PUT /stores/{id}` behaves the same. Send only the fields you change. The response has HTTP status 200 whether the store was saved or refused: check `success`.
      *
-     * @param Store $body
+     * @param StoreInput $body
      * @param RequestOptions $options
      * @return StoreWriteResult
      */

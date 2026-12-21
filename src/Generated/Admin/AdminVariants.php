@@ -14,6 +14,7 @@ use Kreezalid\Core\Operation;
  * The variants operations of the Admin API.
  *
  * @phpstan-import-type Variant from Models
+ * @phpstan-import-type VariantInput from Models
  * @phpstan-import-type RequestOptions from Operation
  */
 class AdminVariants
@@ -110,7 +111,7 @@ class AdminVariants
      *
      * Changes the fields you send and leaves the others untouched. Returns the updated variant.
      *
-     * @param Variant $body
+     * @param VariantInput $body
      * @param RequestOptions $options
      * @return Variant
      */

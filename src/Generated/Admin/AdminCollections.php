@@ -15,6 +15,7 @@ use Kreezalid\Page;
  * The collections operations of the Admin API.
  *
  * @phpstan-import-type Collection from Models
+ * @phpstan-import-type CollectionInput from Models
  * @phpstan-import-type Pagination from Models
  * @phpstan-import-type RequestOptions from Operation
  */
@@ -232,7 +233,7 @@ class AdminCollections
      *
      * Updates the fields sent, and only those. Besides the integrator's fields (title, metadata, handle), a collection's page can be written: the storefront switch, texts, SEO, indexing and conditions, checked as the back office checks them. A storefront collection always has a name: sent without one, it takes its page_title, and is refused with neither; a collection without a page may have none. A storefront collection never takes an address a page, a route or another collection holds, and one that changes address redirects from the old one. On a collection made by a model, the conditions and the type are its model's and are refused here; every other inherited field takes null for the model's pattern, an empty string for nothing on purpose, or its own value (never an empty name). The image is uploaded through the back office only.
      *
-     * @param Collection $body
+     * @param CollectionInput $body
      * @param array{
      *     by?: 'handle'|'id',
      * } $query
