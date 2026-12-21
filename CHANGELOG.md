@@ -1,5 +1,24 @@
 # Changelog
 
+## 0.5.0 — 2026-12-21
+
+Breaking changes:
+
+- `OrderItem` (Front API): `base_amount` changed from number or null to string or null.
+- `OrderItem` (Front API): `qty` of the items of `variants` changed from number to string.
+- `OrderItem` (Front API): `unit_weight` of the items of `variants` changed from number or null to string or null.
+- `OrderItem` (Front API): `total_weight` of the items of `variants` changed from number or null to string or null.
+- `OrderItem` (Front API): `unit_price` of the items of `variants` changed from number to string.
+- `OrderItem` (Front API): `amount` of the items of `variants` changed from number to string.
+- `OrderItemAddOn` (Front API): `qty` changed from number to string.
+- `OrderItemAddOn` (Front API): `unit_price` changed from number to string.
+
+`OrderAddOn` (Admin API): `title` never null any more. `OrderAddOn` (Admin API): `currency` never null any more. `OrderAddOn` (Partners API): `title` never null any more. `OrderAddOn` (Partners API): `currency` never null any more. `OrderItem` (Admin API): `base_amount` changed from string or number or null to string or null. `OrderItem` (Admin API): `id` of the items of `variants` never null any more. `OrderItem` (Admin API): `title` of the items of `variants` never null any more. `OrderItem` (Admin API): `qty` of the items of `variants` never null any more. `OrderItem` (Admin API): `unit_price` of the items of `variants` never null any more. `OrderItem` (Admin API): `amount` of the items of `variants` never null any more. `OrderItem` (Admin API): `currency` of the items of `variants` never null any more. `OrderItem` (Partners API): `base_amount` changed from string or number or null to string or null. `OrderItem` (Partners API): `id` of the items of `variants` never null any more. `OrderItem` (Partners API): `title` of the items of `variants` never null any more. `OrderItem` (Partners API): `qty` of the items of `variants` never null any more. `OrderItem` (Partners API): `unit_price` of the items of `variants` never null any more. `OrderItem` (Partners API): `amount` of the items of `variants` never null any more. `OrderItem` (Partners API): `currency` of the items of `variants` never null any more.
+
+Updated descriptions for 3 types.
+
+Front API order lines are typed as the API sends them: the `qty`, `unit_weight`, `total_weight`, `unit_price` and `amount` of an item's `variants`, and the `qty` and `unit_price` of its `add_ons` and `admin_add_ons` (`OrderItemAddOn`), are strings (`'24.95'`), no longer numbers, as in the Admin and Partners APIs. Compute them with BCMath, or cast them with `(float)`. An add-on's `amount`, computed, stays a number. An order line's `base_amount` is always a string with two decimals in the three APIs: it was a float when a coupon applied.
+
 ## 0.4.0 — 2026-12-21
 
 Breaking changes:
