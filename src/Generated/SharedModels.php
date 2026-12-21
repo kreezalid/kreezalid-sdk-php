@@ -48,11 +48,11 @@ namespace Kreezalid\Generated;
  * }
  * @phpstan-type OrderAddOn array{
  *     object?: 'AddOn'|'AdminAddOn',
- *     title?: string|null,
+ *     title?: string,
  *     qty?: string,
  *     unit_price?: string,
  *     amount?: int|float,
- *     currency?: string|null,
+ *     currency?: string,
  * }
  * @phpstan-type Pagination array{
  *     totalResultsCount?: int,
