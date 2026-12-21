@@ -235,7 +235,7 @@ class AdminListings
      *     unknown_option?: 'create'|'refuse',
      *     options?: list<array{
      *         id?: int,
-     *         alias?: string,
+     *         alias?: string|null,
      *         title?: string,
      *         attribute_id?: int,
      *     }>,
@@ -257,7 +257,7 @@ class AdminListings
          *     unknown_option?: 'create'|'refuse',
          *     options?: list<array{
          *         id?: int,
-         *         alias?: string,
+         *         alias?: string|null,
          *         title?: string,
          *         attribute_id?: int,
          *     }>,
@@ -337,7 +337,7 @@ class AdminListings
      * } $query
      * @param RequestOptions $options
      * @return list<array{
-     *     url_token?: string,
+     *     url_token?: string|null,
      *     title?: string,
      *     transaction_type?: string,
      *     admin_url?: string|null,
@@ -348,7 +348,7 @@ class AdminListings
         $response = $this->caller->call(new Call('listListingOrderTypes', 'GET', '/listings/order_types', 'required', query: $query), $options);
         /**
          * @var list<array{
-         *     url_token?: string,
+         *     url_token?: string|null,
          *     title?: string,
          *     transaction_type?: string,
          *     admin_url?: string|null,
