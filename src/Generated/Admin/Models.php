@@ -9,29 +9,24 @@ namespace Kreezalid\Generated\Admin;
 /**
  * The models of the Admin API, as PHPStan types: the decoded JSON of a response, as it comes. Import one where you use it:
  *
- * `@phpstan-import-type AddOn from \Kreezalid\Generated\Admin\Models`
+ * `@phpstan-import-type Category from \Kreezalid\Generated\Admin\Models`
  *
+ * @phpstan-import-type AddOn from \Kreezalid\Generated\SharedModels as SharedAddOn
+ * @phpstan-import-type AddOnInput from \Kreezalid\Generated\SharedModels as SharedAddOnInput
  * @phpstan-import-type AttributeValueError from \Kreezalid\Generated\SharedModels as SharedAttributeValueError
  * @phpstan-import-type Group from \Kreezalid\Generated\SharedModels as SharedGroup
  * @phpstan-import-type ListingTag from \Kreezalid\Generated\SharedModels as SharedListingTag
+ * @phpstan-import-type OrderAddOn from \Kreezalid\Generated\SharedModels as SharedOrderAddOn
  * @phpstan-import-type Pagination from \Kreezalid\Generated\SharedModels as SharedPagination
+ * @phpstan-import-type Payout from \Kreezalid\Generated\SharedModels as SharedPayout
+ * @phpstan-import-type ShippingRates from \Kreezalid\Generated\SharedModels as SharedShippingRates
+ * @phpstan-import-type Shippings from \Kreezalid\Generated\SharedModels as SharedShippings
+ * @phpstan-import-type User from \Kreezalid\Generated\SharedModels as SharedUser
+ * @phpstan-import-type Variant from \Kreezalid\Generated\SharedModels as SharedVariant
+ * @phpstan-import-type VariantInput from \Kreezalid\Generated\SharedModels as SharedVariantInput
  *
- * @phpstan-type AddOn array{
- *     id?: int,
- *     object?: string,
- *     listing_id?: int,
- *     title?: string,
- *     description?: string,
- *     price?: string|null,
- * }
- * @phpstan-type AddOnInput array{
- *     id?: int,
- *     object?: string,
- *     listing_id?: int,
- *     title?: string,
- *     description?: string,
- *     price?: string|int|float|null,
- * }
+ * @phpstan-type AddOn SharedAddOn
+ * @phpstan-type AddOnInput SharedAddOnInput
  * @phpstan-type AttributeValueError SharedAttributeValueError
  * @phpstan-type Category array{
  *     id?: int,
@@ -90,8 +85,8 @@ namespace Kreezalid\Generated\Admin;
  *     pivot_value?: string|null,
  *     pivot_label?: string|null,
  *     model_pivot?: array<string, mixed>|null,
- *     created_at?: string,
- *     updated_at?: string,
+ *     created_at?: string|null,
+ *     updated_at?: string|null,
  * }
  * @phpstan-type CollectionError array{
  *     success?: bool,
@@ -130,8 +125,8 @@ namespace Kreezalid\Generated\Admin;
  *     pivot_value?: string|null,
  *     pivot_label?: string|null,
  *     model_pivot?: array<string, mixed>|null,
- *     created_at?: string,
- *     updated_at?: string,
+ *     created_at?: string|null,
+ *     updated_at?: string|null,
  * }
  * @phpstan-type CollectionModel array{
  *     id?: int,
@@ -234,8 +229,8 @@ namespace Kreezalid\Generated\Admin;
  *     pivot_value?: string|null,
  *     pivot_label?: string|null,
  *     model_pivot?: array<string, mixed>|null,
- *     created_at?: string,
- *     updated_at?: string,
+ *     created_at?: string|null,
+ *     updated_at?: string|null,
  *     replaced?: list<string>,
  *     count?: int,
  * }
@@ -271,8 +266,8 @@ namespace Kreezalid\Generated\Admin;
  *     pivot_value?: string|null,
  *     pivot_label?: string|null,
  *     model_pivot?: array<string, mixed>|null,
- *     created_at?: string,
- *     updated_at?: string,
+ *     created_at?: string|null,
+ *     updated_at?: string|null,
  *     replaced?: list<string>,
  *     count?: int,
  * }
@@ -389,11 +384,14 @@ namespace Kreezalid\Generated\Admin;
  *     sku?: string|null,
  *     shipping_methods?: list<array{
  *         id?: int,
- *         carrier_alias?: string,
- *         price?: string,
- *         sort_priority?: int|float,
- *         step_price?: string,
+ *         object?: string,
+ *         carrier_alias?: string|null,
+ *         is_hand_delivery?: bool,
+ *         price?: string|null,
+ *         sort_priority?: int|float|null,
+ *         step_price?: string|null,
  *         title?: string,
+ *         logistic_category_id?: int|null,
  *     }>|null,
  *     slug?: string|null,
  *     state?: string|null,
@@ -412,6 +410,32 @@ namespace Kreezalid\Generated\Admin;
  *     metafields?: array<string, mixed>|null,
  *     next_date?: string|null,
  *     settings?: array<string, mixed>,
+ *     audience?: 'public'|'pro'|'both',
+ *     cancellation_policy?: array<string, mixed>|null,
+ *     has_variants?: bool,
+ *     media_videos?: list<array{
+ *         object?: string,
+ *         id?: int,
+ *         position?: int|null,
+ *         media_type?: string,
+ *         src?: string,
+ *         embed?: string|null,
+ *     }>|null,
+ *     options?: list<array{
+ *         name?: string,
+ *         values?: list<array{
+ *             id?: int,
+ *             value?: string,
+ *             swatch_hex?: string|null,
+ *         }>,
+ *     }>|null,
+ *     owner_hidden?: bool,
+ *     price_from?: int|float|null,
+ *     properties?: array<string, mixed>|null,
+ *     public_price?: string|int|float|null,
+ *     store?: array<string, mixed>,
+ *     impact?: array<string, mixed>,
+ *     valid_until?: string,
  * }
  * @phpstan-type ListingInput array{
  *     id?: int,
@@ -481,11 +505,14 @@ namespace Kreezalid\Generated\Admin;
  *     sku?: string|null,
  *     shipping_methods?: list<array{
  *         id?: int,
- *         carrier_alias?: string,
- *         price?: string|int|float,
- *         sort_priority?: int|float,
- *         step_price?: string|int|float,
+ *         object?: string,
+ *         carrier_alias?: string|null,
+ *         is_hand_delivery?: bool,
+ *         price?: string|int|float|null,
+ *         sort_priority?: int|float|null,
+ *         step_price?: string|int|float|null,
  *         title?: string,
+ *         logistic_category_id?: int|null,
  *     }>|null,
  *     slug?: string|null,
  *     state?: string|null,
@@ -504,6 +531,32 @@ namespace Kreezalid\Generated\Admin;
  *     metafields?: array<string, mixed>|null,
  *     next_date?: string|null,
  *     settings?: array<string, mixed>,
+ *     audience?: 'public'|'pro'|'both',
+ *     cancellation_policy?: array<string, mixed>|null,
+ *     has_variants?: bool,
+ *     media_videos?: list<array{
+ *         object?: string,
+ *         id?: int,
+ *         position?: int|null,
+ *         media_type?: string,
+ *         src?: string,
+ *         embed?: string|null,
+ *     }>|null,
+ *     options?: list<array{
+ *         name?: string,
+ *         values?: list<array{
+ *             id?: int,
+ *             value?: string,
+ *             swatch_hex?: string|null,
+ *         }>,
+ *     }>|null,
+ *     owner_hidden?: bool,
+ *     price_from?: int|float|null,
+ *     properties?: array<string, mixed>|null,
+ *     public_price?: string|int|float|int|float|null,
+ *     store?: array<string, mixed>,
+ *     impact?: array<string, mixed>,
+ *     valid_until?: string,
  * }
  * @phpstan-type ListingTag SharedListingTag
  * @phpstan-type Metafield array{
@@ -524,11 +577,11 @@ namespace Kreezalid\Generated\Admin;
  *     status?: 'draft'|'pending'|'new'|'accepted'|'service_provided'|'shipped'|'customer_confirmed'|'supplier_confirmed'|'declined'|'completed'|'failed'|'canceled',
  *     refusal_reason?: string|null,
  *     has_declined_items?: bool,
- *     supplier?: User,
- *     customer?: User,
+ *     supplier?: User|int,
+ *     customer?: User|int,
  *     checkout_message?: string|null,
- *     customer_url?: string,
- *     supplier_url?: string,
+ *     customer_url?: string|null,
+ *     supplier_url?: string|null,
  *     checkout_at?: int|null,
  *     acceptance_deadline?: int,
  *     hand_delivery_code?: string|null,
@@ -547,36 +600,95 @@ namespace Kreezalid\Generated\Admin;
  *         street?: string,
  *         street_option?: string,
  *     },
- *     metafields?: list<Metafield>|null,
+ *     metafields?: array<string, array<string, mixed>>|null,
  *     store?: array<string, mixed>,
- *     fulfillment_status?: 'started'|'scheduled'|'prepared'|'shipped'|'in_transit'|'available'|'delivered'|'executed'|'canceled'|'error',
+ *     fulfillment_status?: 'started'|'scheduled'|'prepared'|'shipped'|'in_transit'|'available'|'delivered'|'executed'|'canceled'|'error'|null,
  *     shippings?: Shippings,
  *     shipping_fees_destination?: 'platform'|'supplier'|'',
  *     payout?: Payout,
  *     smart_fees?: list<SmartFees>,
  *     order_items?: list<OrderItem>,
+ *     cancellation?: array{
+ *         set?: bool,
+ *         accepted?: bool|null,
+ *         free_days?: int|null,
+ *         retention_percent?: int|float|null,
+ *         handling_fee_percent?: int|float,
+ *         handling_fee_min?: int|float,
+ *         sentences?: list<string>,
+ *         summary?: string,
+ *         refund?: int|float|null,
+ *         refund_text?: string,
+ *         rule?: string|null,
+ *         rule_label?: string,
+ *         handling_fee?: int|float,
+ *         handling_fee_text?: string,
+ *         free_until?: string,
+ *         free_until_text?: string,
+ *         breakdown?: array{
+ *             paid?: int|float,
+ *             refunded?: int|float,
+ *             retained?: int|float,
+ *             handling_fee?: int|float,
+ *             commission?: int|float,
+ *             seller_receives?: int|float,
+ *             rule?: string|null,
+ *         }|null,
+ *         owner_charge?: int|float,
+ *         owner_charge_text?: string,
+ *     }|null,
  * }
+ * @phpstan-type OrderAddOn SharedOrderAddOn
  * @phpstan-type OrderItem array{
  *     object?: string,
  *     id?: int,
- *     add_ons?: list<mixed>,
- *     amount?: string,
- *     options?: list<mixed>,
+ *     add_ons?: list<OrderAddOn>|null,
+ *     admin_add_ons?: list<OrderAddOn>|null,
+ *     amount?: string|null,
+ *     base_amount?: string|int|float|null,
+ *     coupon_type?: string|null,
+ *     options?: list<array{
+ *         name?: string,
+ *         value?: string,
+ *     }>|null,
+ *     variants?: list<array{
+ *         object?: string,
+ *         id?: int|null,
+ *         title?: string|null,
+ *         qty?: string|null,
+ *         unit_weight?: string|null,
+ *         total_weight?: string|null,
+ *         unit_price?: string|null,
+ *         price_unit_label?: string|null,
+ *         amount?: string|null,
+ *         currency?: string|null,
+ *     }>|null,
  *     currency?: string,
- *     downloadable_assets?: list<mixed>,
- *     listing?: Listing,
- *     listing_id?: int,
- *     listing_image?: string,
- *     listing_sku?: string,
- *     listing_title?: string,
- *     listing_unit_price?: string,
+ *     downloadable_assets?: list<array{
+ *         object?: string,
+ *         title?: string,
+ *         version?: string|null,
+ *         download_url?: string,
+ *         file_size?: int|null,
+ *         file_type?: string|null,
+ *     }>|null,
+ *     listing?: Listing|null,
+ *     listing_id?: int|null,
+ *     listing_image?: string|null,
+ *     listing_sku?: string|null,
+ *     listing_title?: string|null,
+ *     listing_unit_price?: string|null,
  *     custom_unit_price?: string|null,
- *     listing_weight?: string,
+ *     listing_weight?: string|null,
  *     qty?: int|float,
- *     token?: string,
- *     properties?: list<mixed>,
+ *     token?: string|null,
+ *     properties?: array<string, mixed>|null,
  *     status?: string,
  *     refusal_reason?: string|null,
+ *     start_datetime?: string,
+ *     start_datetime_format?: 'date'|'time'|'datetime',
+ *     end_datetime?: string,
+ *     end_datetime_format?: 'date'|'time'|'datetime',
  * }
  * @phpstan-type OrderMessage array{
  *     id?: int,
@@ -601,142 +713,17 @@ namespace Kreezalid\Generated\Admin;
  *     settings?: array<string, mixed>|null,
  *     created?: string,
  * }
- * @phpstan-type Payout array{
- *     status?: 'not_available'|'success',
- *     amount?: string|null,
- *     amount_with_currency?: string,
- *     requested_at?: int|null,
- *     completed_at?: int|null,
- *     arrival_date?: int|null,
- * }
- * @phpstan-type ShippingRates array{
- *     id?: int,
- *     object?: string,
- *     title?: string|null,
- *     description?: string|null,
- *     details_in_cart?: string|null,
- *     price?: string|null,
- *     step_price?: string|null,
- *     always_selected?: bool|null,
- *     is_online?: bool|null,
- *     pickup_delivery?: bool|null,
- *     shipping_fees_paid_out_to_supplier?: bool|null,
- *     apply_to_all_countries?: bool|null,
- *     restricted_countries?: list<string>|null,
- *     carrier_alias?: string|null,
- *     tracking_number_pattern?: string|null,
- *     tracking_url?: string|null,
- *     sort_priority?: int|null,
- *     external_id?: string|null,
- * }
- * @phpstan-type Shippings array{
- *     id?: int,
- *     amount?: string,
- *     carrier?: string,
- *     title?: string,
- *     tracking_number?: string,
- *     tracking_url?: string|null,
- *     pickup_details?: string|null,
- *     pickup_id?: string|null,
- *     address?: array{
- *         id?: int,
- *         object?: string,
- *         city?: string,
- *         country?: string,
- *         mobile?: string,
- *         name?: string,
- *         phone?: string,
- *         postcode?: string,
- *         state?: string,
- *         street?: string,
- *         street_option?: string,
- *     },
- * }
+ * @phpstan-type Payout SharedPayout
+ * @phpstan-type ShippingRates SharedShippingRates
+ * @phpstan-type Shippings SharedShippings
  * @phpstan-type SmartFees array{
  *     fee_target?: string,
  *     rule_title?: string,
  *     fee_amount?: string,
  * }
- * @phpstan-type User array{
- *     id?: int,
- *     object?: string,
- *     external_id?: string|null,
- *     account_type?: 'individual'|'company'|'non_profit'|'soletrader'|null,
- *     address_city?: string|null,
- *     address_country?: string|null,
- *     address_line1?: string|null,
- *     address_line2?: string|null,
- *     address_state?: string|null,
- *     address_zipcode?: string|null,
- *     attributes?: array<string, mixed>|null,
- *     avatar?: string|null,
- *     birthday?: string|null,
- *     business_name?: string|null,
- *     can_post_listing?: bool,
- *     is_onboarding?: bool,
- *     company?: array{
- *         object?: string,
- *         address_line1?: string|null,
- *         address_line2?: string|null,
- *         address_city?: string|null,
- *         address_country?: string|null,
- *         address_state?: string|null,
- *         address_zipcode?: string|null,
- *         name?: string|null,
- *         number?: string|null,
- *         website_url?: string|null,
- *     },
- *     created_at?: string,
- *     email?: string,
- *     first_name?: string|null,
- *     group?: Group,
- *     group_id?: int,
- *     lang?: string|null,
- *     last_name?: string|null,
- *     listing_count?: int|null,
- *     listing_count_any_status?: int,
- *     locale?: string|null,
- *     metafields?: list<Metafield>|null,
- *     nationality?: string|null,
- *     average_rating?: int|float|null,
- *     phone_country_code?: string|null,
- *     phone_number?: string|null,
- *     profile_url?: string|null,
- *     public_name?: string,
- *     status?: 'enabled'|'disabled'|'unknown',
- *     identity_status?: 'not_completed'|'completed'|null,
- *     review_count?: int|null,
- *     timezone?: string|null,
- *     username?: string|null,
- * }
- * @phpstan-type Variant array{
- *     id?: int,
- *     object?: string,
- *     external_id?: string|null,
- *     listing_id?: int,
- *     price?: string|null,
- *     price_unit?: int|null,
- *     quantity?: string|null,
- *     sort_priority?: int|float|null,
- *     sku?: string|null,
- *     title: string,
- *     weight?: string|null,
- *     cover_id?: int|null,
- * }
- * @phpstan-type VariantInput array{
- *     id?: int,
- *     object?: string,
- *     external_id?: string|null,
- *     listing_id?: int,
- *     price?: string|int|float|null,
- *     price_unit?: int|null,
- *     quantity?: string|int|float|null,
- *     sort_priority?: int|float|null,
- *     sku?: string|null,
- *     title: string,
- *     weight?: string|int|float|null,
- *     cover_id?: int|null,
- * }
+ * @phpstan-type User SharedUser
+ * @phpstan-type Variant SharedVariant
+ * @phpstan-type VariantInput SharedVariantInput
  */
 final class Models
 {

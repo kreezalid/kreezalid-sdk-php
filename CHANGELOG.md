@@ -1,5 +1,139 @@
 # Changelog
 
+## 0.4.0 — 2026-12-21
+
+Breaking changes:
+
+- `admin.listings.listAttributes()`: `alias` of the items of `options` of the items of the result now nullable.
+- `admin.listings.listOrderTypes()`: `url_token` of the items of the result now nullable.
+- `AddOn` (Admin API): `description` now nullable.
+- `AddOn` (Partners API): `description` now nullable.
+- `AddOnInput` (Admin API): `description` now nullable.
+- `Payout` (Partners API): the field `currency_code` removed.
+- `Payout` (Partners API): `status` now one of not_available, success.
+- `Payout` (Partners API): `requested_at` changed from string to integer or null.
+- `Payout` (Partners API): `completed_at` changed from string or null to integer or null.
+- `Payout` (Partners API): `arrival_date` changed from string or null to integer or null.
+- `ShippingRates` (Partners API): the field `tracking_number` removed.
+- `ShippingRates` (Partners API): `title` now nullable.
+- `ShippingRates` (Partners API): `price` now nullable.
+- `ShippingRates` (Partners API): `step_price` now nullable.
+- `ShippingRates` (Partners API): `always_selected` now nullable.
+- `Shippings` (Admin API): `id` now nullable.
+- `Shippings` (Admin API): `amount` now nullable.
+- `Shippings` (Admin API): `carrier` now nullable.
+- `Shippings` (Admin API): `title` now nullable.
+- `Shippings` (Admin API): `tracking_number` now nullable.
+- `Shippings` (Partners API): `id` now nullable.
+- `Shippings` (Partners API): `amount` now nullable.
+- `Shippings` (Partners API): `carrier` now nullable.
+- `Shippings` (Partners API): `title` now nullable.
+- `Shippings` (Partners API): `tracking_number` now nullable.
+- `Shippings` (Partners API): `tracking_url` now nullable.
+- `User` (Admin API): `can_post_listing` now nullable.
+- `User` (Admin API): `is_onboarding` now nullable.
+- `User` (Admin API): `created_at` now nullable.
+- `User` (Admin API): `group_id` now nullable.
+- `User` (Admin API): `metafields` changed from a list of Metafield or null to object or null.
+- `User` (Partners API): the field `created` removed.
+- `User` (Partners API): the field `note` removed.
+- `User` (Partners API): the field `phone_country_number` removed.
+- `User` (Partners API): the field `store_id` removed.
+- `User` (Partners API): `account_type` now nullable.
+- `User` (Partners API): `account_type` no longer `non-profit`.
+- `User` (Partners API): `address_city` now nullable.
+- `User` (Partners API): `address_country` now nullable.
+- `User` (Partners API): `attributes` changed from a list of an untyped value or null to object or null.
+- `User` (Partners API): `can_post_listing` now nullable.
+- `User` (Partners API): the field `email` now optional.
+- `User` (Partners API): `group` changed from a list of Group to Group.
+- `User` (Partners API): `last_name` now nullable.
+- `User` (Partners API): `profile_url` now nullable.
+- `User` (Partners API): `review_count` now nullable.
+- `User` (Partners API): `timezone` now nullable.
+- `VariantInput` (Partners API): `price_unit` changed from number or null to integer or null.
+- `Collection` (Admin API): `created_at` now nullable.
+- `Collection` (Admin API): `updated_at` now nullable.
+- `Group` (Admin API): `id` now nullable.
+- `Group` (Admin API): `name` now nullable.
+- `Group` (Admin API): `alias` now nullable.
+- `Group` (Partners API): `id` now nullable.
+- `Group` (Partners API): `name` now nullable.
+- `Group` (Partners API): `alias` now nullable.
+- `Listing` (Admin API): `carrier_alias` of the items of `shipping_methods` now nullable.
+- `Listing` (Admin API): `price` of the items of `shipping_methods` now nullable.
+- `Listing` (Admin API): `sort_priority` of the items of `shipping_methods` now nullable.
+- `Listing` (Admin API): `step_price` of the items of `shipping_methods` now nullable.
+- `Listing` (Partners API): `category` changed from Category to object or null.
+- `Listing` (Partners API): `date_online` now nullable.
+- `Listing` (Partners API): `medias` changed from string to a list of object or null.
+- `Listing` (Partners API): `price_unit` changed from integer or null to string or null.
+- `Listing` (Partners API): `shipping_methods` now nullable.
+- `Listing` (Partners API): `carrier_alias` of the items of `shipping_methods` now nullable.
+- `Listing` (Partners API): `price` of the items of `shipping_methods` now nullable.
+- `Listing` (Partners API): `sort_priority` of the items of `shipping_methods` now nullable.
+- `Listing` (Partners API): `step_price` of the items of `shipping_methods` now nullable.
+- `Listing` (Partners API): `supplier` now nullable.
+- `Listing` (Partners API): `variants` changed from Variant to a list of Variant or null.
+- `ListingInput` (Partners API): `category` changed from Category to object or null.
+- `ListingInput` (Partners API): `medias` changed from string to a list of object or null.
+- `ListingInput` (Partners API): `price_unit` changed from integer or null to string or null.
+- `ListingInput` (Partners API): `variants` changed from VariantInput to a list of VariantInput or null.
+- `Order` (Admin API): `supplier` changed from User to User or integer.
+- `Order` (Admin API): `customer` changed from User to User or integer.
+- `Order` (Admin API): `customer_url` now nullable.
+- `Order` (Admin API): `supplier_url` now nullable.
+- `Order` (Admin API): `metafields` changed from a list of Metafield or null to object or null.
+- `Order` (Admin API): `fulfillment_status` now nullable.
+- `Order` (Partners API): `refusal_reason` now nullable.
+- `Order` (Partners API): `supplier` changed from User to User or integer.
+- `Order` (Partners API): `customer` changed from User to User or integer.
+- `Order` (Partners API): `checkout_message` now nullable.
+- `Order` (Partners API): `customer_url` now nullable.
+- `Order` (Partners API): `supplier_url` now nullable.
+- `Order` (Partners API): `checkout_at` changed from string to integer or null.
+- `Order` (Partners API): `fulfillment_status` now nullable.
+- `OrderItem` (Admin API): `add_ons` now nullable.
+- `OrderItem` (Admin API): `amount` now nullable.
+- `OrderItem` (Admin API): `options` now nullable.
+- `OrderItem` (Admin API): `downloadable_assets` now nullable.
+- `OrderItem` (Admin API): `listing` now nullable.
+- `OrderItem` (Admin API): `listing_id` now nullable.
+- `OrderItem` (Admin API): `listing_image` now nullable.
+- `OrderItem` (Admin API): `listing_sku` now nullable.
+- `OrderItem` (Admin API): `listing_title` now nullable.
+- `OrderItem` (Admin API): `listing_unit_price` now nullable.
+- `OrderItem` (Admin API): `listing_weight` now nullable.
+- `OrderItem` (Admin API): `token` now nullable.
+- `OrderItem` (Admin API): `properties` changed from a list of an untyped value to object or null.
+- `OrderItem` (Partners API): the field `configurable_options` removed.
+- `OrderItem` (Partners API): `add_ons` now nullable.
+- `OrderItem` (Partners API): `amount` now nullable.
+- `OrderItem` (Partners API): `downloadable_assets` now nullable.
+- `OrderItem` (Partners API): `listing` now nullable.
+- `OrderItem` (Partners API): `listing_id` now nullable.
+- `OrderItem` (Partners API): `listing_image` now nullable.
+- `OrderItem` (Partners API): `listing_sku` now nullable.
+- `OrderItem` (Partners API): `listing_title` now nullable.
+- `OrderItem` (Partners API): `listing_unit_price` now nullable.
+- `OrderItem` (Partners API): `listing_weight` now nullable.
+- `OrderItem` (Partners API): `token` now nullable.
+- `OrderItem` (Partners API): `properties` changed from a list of an untyped value to object or null.
+
+New types: `AddOnInput` and `OrderAddOn` in the Partners API and `OrderAddOn` in the Admin API.
+
+New in `Payout` (Partners API): the field `amount_with_currency`. New in `ShippingRates` (Partners API): the field `object`, the field `description`, the field `details_in_cart`, the field `is_online`, the field `pickup_delivery`, the field `shipping_fees_paid_out_to_supplier`, the field `apply_to_all_countries`, the field `restricted_countries`, the field `carrier_alias`, the field `tracking_number_pattern`, the field `sort_priority` and the field `external_id`. New in `Shippings` (Partners API): the field `pickup_details` and the field `pickup_id`. New in `User` (Admin API): the field `key`. New in `User` (Partners API): `non_profit`, `soletrader` in `account_type`, the field `birthday`, the field `is_onboarding`, the field `company`, the field `created_at`, the field `group_id`, the field `key`, the field `lang`, the field `listing_count`, the field `listing_count_any_status`, the field `metafields`, the field `nationality`, the field `average_rating`, the field `phone_country_code`, `unknown` in `status` and the field `identity_status`. New in `Variant` (Admin API): the field `barcode`, the field `inventory_policy`, the field `options`, the field `option_value_ids` and the field `available`. New in `Variant` (Partners API): the field `cover_id`, the field `barcode`, the field `inventory_policy`, the field `options`, the field `option_value_ids` and the field `available`. New in `VariantInput` (Admin API): the field `barcode`, the field `inventory_policy`, the field `options`, the field `option_value_ids` and the field `available`. New in `VariantInput` (Partners API): the field `cover_id`, the field `barcode`, the field `inventory_policy`, the field `options`, the field `option_value_ids` and the field `available`. New in `Listing` (Admin API): the field `object` of the items of `shipping_methods`, the field `is_hand_delivery` of the items of `shipping_methods`, the field `logistic_category_id` of the items of `shipping_methods`, the field `audience`, the field `cancellation_policy`, the field `has_variants`, the field `media_videos`, the field `options`, the field `owner_hidden`, the field `price_from`, the field `properties`, the field `public_price`, the field `store`, the field `impact` and the field `valid_until`. New in `Listing` (Partners API): the field `object` of the items of `shipping_methods`, the field `is_hand_delivery` of the items of `shipping_methods`, the field `logistic_category_id` of the items of `shipping_methods`, the field `add_ons`, the field `address`, the field `audience`, the field `cancellation_policy`, the field `formatted_price`, the field `has_variants`, the field `logistic_category`, the field `media_videos`, the field `metafields`, the field `next_date`, the field `options`, the field `order_type`, the field `original_price`, the field `owner`, the field `owner_hidden`, the field `price_from`, the field `properties`, the field `public_price`, the field `settings`, the field `sku`, the field `user`, the field `weight_unit`, the field `store`, the field `impact` and the field `valid_until`. New in `ListingInput` (Admin API): the field `object` of the items of `shipping_methods`, the field `is_hand_delivery` of the items of `shipping_methods`, the field `logistic_category_id` of the items of `shipping_methods`, the field `audience`, the field `cancellation_policy`, the field `has_variants`, the field `media_videos`, the field `options`, the field `owner_hidden`, the field `price_from`, the field `properties`, the field `public_price`, the field `store`, the field `impact` and the field `valid_until`. New in `ListingInput` (Partners API): the field `object` of the items of `shipping_methods`, the field `is_hand_delivery` of the items of `shipping_methods`, the field `logistic_category_id` of the items of `shipping_methods`, the field `add_ons`, the field `address`, the field `audience`, the field `cancellation_policy`, the field `formatted_price`, the field `has_variants`, the field `logistic_category`, the field `media_videos`, the field `metafields`, the field `next_date`, the field `options`, the field `order_type`, the field `original_price`, the field `owner`, the field `owner_hidden`, the field `price_from`, the field `properties`, the field `public_price`, the field `settings`, the field `sku`, the field `user`, the field `weight_unit`, the field `store`, the field `impact` and the field `valid_until`. New in `Order` (Admin API): the field `cancellation`. New in `Order` (Partners API): the field `net_supplier_amount`, the field `original_checkout_amount`, the field `has_declined_items`, the field `hand_delivery_code`, the field `requires_shipping`, the field `psp_capture_funds_at_checkout`, the field `billing_address`, the field `metafields`, the field `store`, `` in `shipping_fees_destination` and the field `cancellation`. New in `OrderItem` (Admin API): the field `admin_add_ons`, the field `base_amount`, the field `coupon_type`, the field `variants`, the field `start_datetime`, the field `start_datetime_format`, the field `end_datetime` and the field `end_datetime_format`. New in `OrderItem` (Partners API): the field `admin_add_ons`, the field `base_amount`, the field `coupon_type`, the field `options`, the field `variants`, the field `status`, the field `refusal_reason`, the field `start_datetime`, the field `start_datetime_format`, the field `end_datetime` and the field `end_datetime_format`.
+
+`Variant` (Partners API): `price_unit` changed from number or null to integer or null. `CollectionInput` (Admin API): `created_at` now nullable. `CollectionInput` (Admin API): `updated_at` now nullable. `Listing` (Partners API): `date_online` format now free. `ListingInput` (Admin API): `carrier_alias` of the items of `shipping_methods` now nullable. `ListingInput` (Admin API): `price` of the items of `shipping_methods` now nullable. `ListingInput` (Admin API): `sort_priority` of the items of `shipping_methods` now nullable. `ListingInput` (Admin API): `step_price` of the items of `shipping_methods` now nullable. `ListingInput` (Partners API): `date_online` now nullable. `ListingInput` (Partners API): `date_online` format now free. `ListingInput` (Partners API): `shipping_methods` now nullable. `ListingInput` (Partners API): `carrier_alias` of the items of `shipping_methods` now nullable. `ListingInput` (Partners API): `price` of the items of `shipping_methods` now nullable. `ListingInput` (Partners API): `sort_priority` of the items of `shipping_methods` now nullable. `ListingInput` (Partners API): `step_price` of the items of `shipping_methods` now nullable. `ListingInput` (Partners API): `supplier` now nullable. `Order` (Partners API): `status` now one of draft, pending, new, accepted, service_provided, shipped, customer_confirmed, supplier_confirmed, declined, completed, failed, canceled. `OrderItem` (Admin API): the items of `add_ons` changed from an untyped value to OrderAddOn. `OrderItem` (Admin API): the items of `options` changed from an untyped value to object. `OrderItem` (Admin API): the items of `downloadable_assets` changed from an untyped value to object. `OrderItem` (Partners API): the items of `add_ons` changed from an untyped value to OrderAddOn. `OrderItem` (Partners API): the items of `downloadable_assets` changed from an untyped value to object.
+
+Updated descriptions for 1 operation and 21 types.
+
+Admin and Partners responses are typed field by field as the APIs send them. Fields the APIs send as `null` are now typed as nullable: an order line's `listing`, `listing_id`, `listing_title`, `amount`, `options` and `add_ons`, an order's `fulfillment_status`, `customer_url` and `supplier_url`, a shipping's `id`, `title`, `carrier` and `tracking_number`, a member's `group_id`, `created_at` and the `id`, `name` and `alias` of their `group`, a collection's dates, and more. Check them before use, for example `$item['listing']['title'] ?? null`. An order's `customer` and `supplier` are a `User`, or the member's id alone once the account is deleted: test `is_array($order['customer'])`. `metafields` of an order and of a member are arrays grouped by namespace (`$order['metafields']['erp']['reference']`), no longer an array. An order line's `properties` is an array keyed by name.
+
+The Partners API's types are those of the Admin API: a listing's `variants` is a list, its `medias` a list of images, its `category` an array with `id`, `title` and `slug`, its `price_unit` a string; an order's `checkout_at` and a payout's dates are Unix timestamps; a member's `account_type` is `non_profit`, not `non-profit`. Fields it never sent are gone: a member's `note`, `created`, `phone_country_number` and `store_id`, a payout's `currency_code`, an order line's `configurable_options` (read `options`), a shipping rate's `tracking_number`.
+
+New fields: a member's `key`; a listing's `options`, `price_from`, `has_variants`, `media_videos`, `audience`, `owner_hidden`, `cancellation_policy`, `properties`, `public_price`; an order's `cancellation`; an order line's `variants`, `admin_add_ons`, `base_amount`, `coupon_type` and booking dates; a variant's `barcode` and `inventory_policy`. `User`, `Variant`, `AddOn`, `Payout`, `Shippings` and `ShippingRates` are the same types in the Admin and Partners APIs, still importable under their names from both `Models` classes.
+
 ## 0.3.0 — 2026-12-21
 
 Breaking changes:
