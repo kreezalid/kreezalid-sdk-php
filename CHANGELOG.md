@@ -1,5 +1,29 @@
 # Changelog
 
+## 0.6.0 — 2026-12-22
+
+Breaking changes:
+
+- `Listing` (Front API): `price` of the items of `add_ons` changed from number to string.
+- `Listing` (Front API): `lat` changed from number or null to string or null.
+- `Listing` (Front API): `lng` changed from number or null to string or null.
+- `Listing` (Front API): `price` changed from number or null to string or null.
+- `Listing` (Front API): `price` of the items of `shipping_methods` changed from number to string.
+- `Listing` (Front API): `step_price` of the items of `shipping_methods` changed from number to string.
+- `Listing` (Front API): `lat` of `_geoloc` changed from number or null to string or null.
+- `Listing` (Front API): `lng` of `_geoloc` changed from number or null to string or null.
+- `ListingVariant` (Front API): `price` changed from number or null to string or null.
+- `ListingVariant` (Front API): `quantity` changed from integer or null to string or null.
+- `ListingVariant` (Front API): `weight` changed from number or null to string or null.
+- `OrderTransaction` (Front API): `psp_id` changed from string or null to integer or null.
+- `User` (Front API): `can_post_listing` now nullable.
+
+New in `Category` (Front API): the field `is_featured`, the field `metafields` and the field `configurable_attributes`. New in `ListingVariant` (Front API): the field `barcode`, the field `inventory_policy`, the field `options`, the field `option_value_ids` and the field `available`. New in `WishlistItem` (Front API): the field `id` of `image_cover` of `listing`, the field `src` of `image_cover` of `listing`, the field `id` of `category` of `listing` and the field `url` of `category` of `listing`.
+
+Updated descriptions for 1 operation and 3 types.
+
+Front API listings are typed as the API sends them: a listing's `price`, `lat` and `lng` (and those of `_geoloc`), the `price` and `step_price` of its `shipping_methods`, the `price` of its `add_ons`, and the `price`, `quantity` and `weight` of its `variants` (`ListingVariant`) are strings (`'64.50'`), no longer numbers, as in the Admin API. Compute them with BCMath, or cast them with `(float)`. A listing's `price_from`, computed, stays a number. A member's `can_post_listing` may be `null` when their group does not say. A payment's `psp_id` (`OrderTransaction`) is the payment provider's numeric id, no longer typed as a string. New fields: a variant's `barcode`, `inventory_policy`, `options`, `option_value_ids` and `available`; a category's `is_featured`, `metafields` and `configurable_attributes`, sent on a few marketplaces only; the `id` and `url` of a wishlist listing's `category`, and the `id` and `src` of its `image_cover`. `auth->me()` gives the member with the same fields whether the session was opened by the API or by the marketplace's site, and `carts->list()` leaves out a cart that has no key yet.
+
 ## 0.5.0 — 2026-12-21
 
 Breaking changes:
