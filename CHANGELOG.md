@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.7.0 — 2026-12-23
+
+Updated descriptions for 2 operations and 1 type.
+
+Nothing to change in existing code.
+
+The Partners API's `orders->update()` only takes an accepted order to `shipped`, with its tracking and your own references: any other `status`, and an order item's `status`, answer 403. Accept, decline or cancel an order in the seller's space on the marketplace. An order's `hand_delivery_code` is always `null` there, and `listings->create()` and `listings->update()` ignore the attributes the marketplace keeps for itself.
+
 ## 0.6.0 — 2026-12-22
 
 Breaking changes:
