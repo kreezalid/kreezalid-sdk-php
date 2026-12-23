@@ -285,9 +285,7 @@ class PartnersListings
     /**
      * Update listing
      *
-     * Updates one of your listings. Send only the fields you change. `PUT /listings/{id}` behaves the same. The listing always stays yours, and its homepage placement (decided by the marketplace) is kept. Sending `images` replaces all the current images; sending `order_type_url_token` moves the listing to that order type. An approved listing moved into an order type whose listings the marketplace reviews goes back to its review (`admin_status` `waiting`).
-     *
-     * The fields the marketplace or the platform keeps (moderation, homepage, owner, pre-publication, counters…) are ignored, and so are the records the listing only points to (`category`, `order_type`, `user`): move the listing with `category_id` and `order_type_url_token`.
+     * Updates one of your listings. Send only the fields you change. `PUT /listings/{id}` behaves the same. The listing always stays yours, and its homepage placement (decided by the marketplace) is kept. Sending `images` replaces all the current images; sending `order_type_url_token` moves the listing to that order type.
      *
      * Sending `attributes` changes the attributes sent and keeps the others: a required attribute already filled in need not be sent again.
      *
